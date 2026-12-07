@@ -38,7 +38,7 @@ node scripts/create-env.mjs
 docker compose up --build
 ```
 
-Open <http://localhost:3000>. The sample accounts below work here too.
+Open <http://localhost:3000>. The sample accounts above work here too.
 
 - The first command writes random secrets to `.env`.
 - Data is kept between restarts. To start again with fresh sample data, run `docker compose down -v`, then `docker compose up --build`.
@@ -136,3 +136,4 @@ scripts/            Creates the secrets Docker needs
 Dockerfile          Builds the app image
 docker-compose.yml  Runs the app and PostgreSQL
 ```
+
