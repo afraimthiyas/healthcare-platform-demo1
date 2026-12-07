@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.next
+frontend/out
+frontend/next-env.d.ts
+**/*.tsbuildinfo
+.env
+.env.*
+.git
+screenshots
+*.zip

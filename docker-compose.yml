@@ -1,0 +1,40 @@
+# The app and PostgreSQL on your own computer:
+#   node scripts/create-env.mjs
+#   docker compose up --build
+# This file is for local demos. It loads sample accounts and has no HTTPS.
+services:
+  app:
+    build: .
+    init: true
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://careportal:${POSTGRES_PASSWORD}@database:5432/careportal
+      JWT_SECRET: ${JWT_SECRET:?Run node scripts/create-env.mjs first}
+      DATA_KEY: ${DATA_KEY:?Run node scripts/create-env.mjs first}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Appointment times follow this time zone.
+      TZ: ${CLINIC_TIMEZONE:-UTC}
+    ports:
+      - '127.0.0.1:${PORT:-3000}:3000'
+
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: careportal
+      POSTGRES_USER: careportal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/create-env.mjs first}
+    # No published port: only the app can reach the database over the network.
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U careportal -d careportal']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database-data:
